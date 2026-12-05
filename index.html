@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reelora — Short Dramas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#141213;--pink:#ff3d6e;--text:#fff;--muted:#9a9a9a;--card:#1f1c1d}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Poppins,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:40px;padding:18px 13%;background:linear-gradient(#000c,#0000);transition:background .3s}
+nav.solid{background:#0e0d0dee;backdrop-filter:blur(8px)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px}
+.logo-mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#ff8a3d,#ff2d75 60%,#c42cff);display:grid;place-items:center;font-size:16px}
+.links{display:flex;gap:44px;font-weight:600;font-size:18px}
+.links a:hover,.links a.active{color:var(--pink)}
+.search{margin-left:auto;display:flex;align-items:center;gap:10px;background:#2a2728;border-radius:30px;padding:10px 18px;width:260px}
+.search input{background:none;border:none;outline:none;color:#fff;font:inherit;width:100%}
+.lang,.user{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer}
+.avatar{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#9cd3ff,#2a5dc9)}
+/* HERO */
+.hero{position:relative;height:720px;padding-top:90px;overflow:hidden;
+background:radial-gradient(ellipse 40% 30% at 50% 8%,#ffffff22,transparent 70%),radial-gradient(ellipse at 50% 60%,#2a1c1c,#0c0a0a 70%)}
+.curtain{position:absolute;top:0;bottom:0;width:22%;z-index:3;pointer-events:none;
+background:repeating-linear-gradient(90deg,#4a0710 0 18px,#8d1120 30px,#5c0912 46px,#3a050c 60px);
+box-shadow:inset 0 0 80px #000}
+.curtain.l{left:0;border-bottom-right-radius:100% 40%;clip-path:polygon(0 0,100% 0,45% 55%,30% 100%,0 100%)}
+.curtain.r{right:0;clip-path:polygon(0 0,100% 0,100% 100%,70% 100%,55% 55%)}
+.stage{position:relative;height:560px;perspective:1400px;z-index:2}
+.slide{position:absolute;left:50%;top:40px;width:340px;height:450px;margin-left:-170px;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s,filter .7s;cursor:pointer}
+.slide .poster{width:100%;height:100%;border-radius:16px;box-shadow:0 30px 60px #000c}
+.slide .cap{position:absolute;left:0;right:0;bottom:-48px;text-align:center;font-family:'Playfair Display',serif;font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arrow{position:absolute;top:290px;z-index:5;width:72px;height:72px;border-radius:50%;border:none;background:#ffffff26;color:#fff;font-size:34px;cursor:pointer;backdrop-filter:blur(6px)}
+.arrow:hover{background:#ffffff44}.arrow.prev{left:15%}.arrow.next{right:15%}
+.dots{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:4}
+.dots span{width:60px;height:3px;background:#fff4;border-radius:2px;cursor:pointer}.dots span.on{background:#fff}
+.ring{position:absolute;left:9%;right:9%;bottom:70px;height:120px;border:2px solid #fff3;border-radius:50%;z-index:1;border-top-color:transparent}
+/* POSTERS (pure CSS art) */
+.poster{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:18px}
+.poster::before{content:"";position:absolute;inset:0;background:var(--art)}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#000d)}
+.poster .fig{position:absolute;bottom:0;border-radius:50% 50% 0 0;background:#0008}
+.poster .ttl{position:relative;z-index:2;font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:30px;line-height:1.05;color:var(--tc);text-shadow:0 3px 10px #000}
+.poster .excl{position:relative;z-index:2;font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:6px;display:flex;align-items:center;gap:5px}
+.poster .excl b{background:var(--pink);border-radius:3px;padding:0 4px}
+/* SECTIONS */
+section.row{padding:40px 13% 30px;position:relative}
+.row-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.row-head h2{font-size:42px;font-weight:700}
+.row-head a{color:var(--muted)}.row-head a:hover{color:#fff}
+.track-wrap{position:relative}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.card{flex:0 0 calc((100% - 72px)/5);cursor:pointer}
+.card .poster{aspect-ratio:3/4;border-radius:10px;transition:transform .3s}
+.card:hover .poster{transform:translateY(-6px)}
+.card .poster .ttl{font-size:22px}
+.card h3{font-size:19px;font-weight:600;margin-top:12px;line-height:1.3}
+.card p{font-size:14px;color:var(--muted);margin-top:6px}
+.scroll-btn{position:absolute;right:-22px;top:40%;width:46px;height:46px;border-radius:50%;border:none;background:#000;color:#fff;font-size:20px;cursor:pointer;z-index:3}
+.rank{position:absolute;top:8px;left:8px;z-index:3;background:var(--pink);font-weight:800;font-size:13px;padding:2px 8px;border-radius:4px}
+/* FOOTER */
+footer{background:#252324;margin-top:60px;padding:56px 9% 50px;display:grid;grid-template-columns:repeat(6,1fr);gap:30px}
+footer h4{font-size:24px;margin-bottom:18px}
+footer a{display:block;color:var(--muted);font-size:17px;margin-bottom:14px}footer a:hover{color:#fff}
+.social{display:flex;gap:10px}.social span{width:46px;height:46px;border-radius:50%;background:#3a3738;display:grid;place-items:center;font-size:18px;color:#bbb}
+.qr{width:180px;height:180px;background:#fff;border-radius:10px;padding:10px;display:grid;grid-template-columns:repeat(21,1fr)}
+.qr i{display:block}
+.top{position:fixed;right:5%;bottom:40px;width:68px;height:68px;border-radius:50%;background:var(--pink);border:none;color:#fff;font-size:30px;cursor:pointer;z-index:40;opacity:0;transition:.3s}
+.top.show{opacity:1}
+/* MODAL */
+.modal{position:fixed;inset:0;background:#000c;z-index:100;display:none;place-items:center}
+.modal.open{display:grid}
+.mbox{display:flex;gap:28px;background:#1d1b1c;border-radius:18px;padding:28px;max-width:820px;width:92%;position:relative}
+.mbox .poster{width:260px;height:350px;border-radius:12px;flex:none}
+.mbox h2{font-family:'Playfair Display',serif;font-size:32px}
+.mbox .tags{color:var(--pink);margin:10px 0}
+.mbox p{color:#ccc;line-height:1.6}
+.eps{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:18px}
+.eps span{background:#2e2b2c;border-radius:6px;padding:8px 0;text-align:center;font-size:13px;cursor:pointer}
+.eps span:hover{background:var(--pink)}
+.eps span.lock{opacity:.4}
+.play{margin-top:18px;background:var(--pink);border:none;color:#fff;font:600 16px Poppins;padding:12px 30px;border-radius:30px;cursor:pointer}
+.close{position:absolute;top:12px;right:16px;background:none;border:none;color:#fff;font-size:28px;cursor:pointer}
+@media(max-width:1000px){
+ nav{padding:14px 4%;gap:16px}.links{display:none}.search{width:160px}.lang{display:none}
+ section.row{padding:30px 4%}.card{flex:0 0 42%}.row-head h2{font-size:28px}
+ .arrow.prev{left:3%}.arrow.next{right:3%}.slide{width:240px;height:320px;margin-left:-120px}
+ .hero{height:560px}.stage{height:440px}footer{grid-template-columns:1fr 1fr}
+ .mbox{flex-direction:column}.mbox .poster{width:100%;height:220px}
+}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a class="logo" href="#"><span class="logo-mark">▶</span>Reelora</a>
+  <div class="links">
+    <a href="#" class="active">Home</a><a href="#genres">Genres</a><a href="#footer">Download</a><a href="#footer">Blog</a>
+  </div>
+  <div class="search">🔍<input id="q" placeholder="Search"></div>
+  <div class="lang">🌐 English ▾</div>
+  <div class="user"><span class="avatar"></span>Visitor</div>
+</nav>
+
+<header class="hero">
+  <div class="curtain l"></div><div class="curtain r"></div>
+  <div class="ring"></div>
+  <div class="stage" id="stage"></div>
+  <button class="arrow prev" id="prev">‹</button>
+  <button class="arrow next" id="next">›</button>
+  <div class="dots" id="dots"></div>
+</header>
+
+<section class="row" id="trending">
+  <div class="row-head"><h2>Trending Now</h2><a href="#">View More ›</a></div>
+  <div class="track-wrap"><div class="track" id="t1"></div><button class="scroll-btn" data-t="t1">▶</button></div>
+</section>
+
+<section class="row" id="genres">
+  <div class="row-head"><h2>Microdramas to Watch 🔥</h2></div>
+  <div class="track-wrap"><div class="track" id="t2"></div><button class="scroll-btn" data-t="t2">▶</button></div>
+</section>
+
+<section class="row">
+  <div class="row-head"><h2>New Releases</h2><a href="#">View More ›</a></div>
+  <div class="track-wrap"><div class="track" id="t3"></div><button class="scroll-btn" data-t="t3">▶</button></div>
+</section>
+
+<footer id="footer">
+  <div><h4>About</h4><a href="#">User Agreement</a><a href="#">Membership Agreement</a><a href="#">Privacy Policy</a><a href="#">Cookie Policy</a><a href="#">FAQ</a></div>
+  <div><h4>Contact Us</h4><a href="#">support@reelora.app</a><a href="#">business@reelora.app</a></div>
+  <div><h4>Community</h4><div class="social"><span>f</span><span>▶</span><span>◎</span><span>♪</span></div></div>
+  <div><h4>Drama List</h4><a href="#">Epic Dramas</a><a href="#">Hot Series</a><a href="#trending">Trending Now</a><a href="#">New Releases</a><a href="#">Exclusive Originals</a></div>
+  <div><h4>Drama Series</h4><a href="#">Warlord</a><a href="#">Tycoon</a><a href="#">Soldier King</a><a href="#">Immortal</a></div>
+  <div><h4>Download App</h4><div class="qr" id="qr"></div></div>
+</footer>
+
+<button class="top" id="top">↑</button>
+
+<div class="modal" id="modal"><div class="mbox">
+  <button class="close" id="close">×</button>
+  <div class="poster" id="mposter"></div>
+  <div><h2 id="mtitle"></h2><div class="tags" id="mtags"></div><p id="mdesc"></p>
+  <div class="eps" id="meps"></div><button class="play">▶ Play Episode 1</button></div>
+</div></div>
+
+<script>
+const D=[
+ {t:"The Silent Heir",g:"Hidden Identity • Revenge",c:["#1b2a4a","#c9a24a"],tc:"#f3d27a",x:1,d:"Disowned at his father's funeral, a quiet driver reveals he controls the family's entire fortune."},
+ {t:"Midnight Contract",g:"Contract Lovers • CEO",c:["#2b0f2f","#e0567a"],tc:"#ffd9e4",x:1,d:"A one-year marriage deal with a cold billionaire turns into something neither of them planned."},
+ {t:"Alpha of the Frozen Pack",g:"Werewolf • Fated Mates",c:["#0d1f2d","#7fb7d9"],tc:"#e4f4ff",x:0,d:"Rejected by her mate, an omega awakens a power older than every pack in the north."},
+ {t:"Return of the Dragon King",g:"Urban Fantasy • Underdog Rise",c:["#2a0b05","#ff7a2f"],tc:"#ffcf8a",x:1,d:"Mocked as a useless son-in-law, he was once the most feared warlord on the frontier."},
+ {t:"Bride at the Wrong Altar",g:"Romance • Twist",c:["#2b2333","#f1c6d9"],tc:"#fff",x:0,d:"She walked down the aisle to marry one brother and walked out married to the other."},
+ {t:"The Debt Collector's Daughter",g:"Family • Karma Payback",c:["#1a1a10","#b8a25e"],tc:"#f6e7b0",x:0,d:"A girl who grew up paying her father's debts finally collects what she's owed."},
+ {t:"Godspeed Rookie",g:"Underdog Rise • Sports",c:["#071a2b","#2fb8ff"],tc:"#c8f0ff",x:1,d:"A delivery rider with impossible speed gets one shot at the national track team."},
+ {t:"Crown of Ashes",g:"Epic • Warlord",c:["#1e0606","#d63a2a"],tc:"#ffb59a",x:0,d:"The last princess of a burned kingdom returns under a false name to take back her throne."},
+ {t:"My Boss Is a Vampire",g:"Supernatural • Office Romance",c:["#120612","#9b2bd6"],tc:"#ecc8ff",x:1,d:"Her new boss never eats lunch, never ages, and never lets her leave late alone."},
+ {t:"Sea of Thunder",g:"Adventure • Underdog Rise",c:["#04172a","#2f7cff"],tc:"#ffd34a",x:0,d:"A deckhand bound to a cursed ship learns he can command the storm itself."},
+ {t:"Twin Moons Revenge",g:"Werewolf • Karma Payback",c:["#160d24","#a37cf0"],tc:"#f0e6ff",x:1,d:"Marked by two rival alphas, she plays them against the pack that cast her out."},
+ {t:"The Janitor Is the Chairman",g:"Hidden Identity • Tycoon",c:["#0f1a16","#3fc59a"],tc:"#d4ffef",x:0,d:"The staff laughed at the old janitor. Tomorrow's board meeting will be very awkward."}
+];
+const art=(o,i)=>`--art:radial-gradient(circle at ${30+i*7%50}% 25%,${o.c[1]}aa,transparent 45%),radial-gradient(circle at 80% 90%,${o.c[1]}55,transparent 50%),linear-gradient(160deg,${o.c[0]},#050505);--tc:${o.tc}`;
+const figs=i=>`<span class="fig" style="left:${18+i%3*6}%;width:34%;height:${52+i%4*5}%"></span><span class="fig" style="left:52%;width:28%;height:${44+i%3*6}%;background:#0006"></span>`;
+const poster=(o,i)=>`<div class="poster" style="${art(o,i)}">${figs(i)}${o.x?'<div class="excl"><b>▶</b>EXCLUSIVE</div>':''}<div class="ttl">${o.t}</div></div>`;
+const card=(o,i,rank)=>`<div class="card" data-i="${i}">${rank?`<span class="rank">#${rank}</span>`:''}<div style="position:relative">${poster(o,i)}</div><h3>${o.t}</h3><p>${o.g.replace('•','•')}</p></div>`;
+
+// carousel
+const stage=document.getElementById('stage'),dots=document.getElementById('dots');
+const H=D.slice(0,7);let cur=0;
+stage.innerHTML=H.map((o,i)=>`<div class="slide" data-i="${i}">${poster(o,i)}<div class="cap">${o.t}</div></div>`).join('');
+dots.innerHTML=H.map((_,i)=>`<span data-i="${i}"></span>`).join('');
+const slides=[...stage.children];
+function render(){slides.forEach((s,i)=>{let k=i-cur;const n=H.length;if(k>n/2)k-=n;if(k<-n/2)k+=n;const a=Math.abs(k);
+ s.style.transform=`translateX(${k*310}px) translateZ(${-a*180}px) rotateY(${-k*18}deg) scale(${a?0.88:1.08})`;
+ s.style.opacity=a>2?0:1;s.style.filter=a?`brightness(${1-a*0.3})`:'none';s.style.zIndex=10-a;
+ s.querySelector('.cap').style.opacity=a>1?0:1;});
+ [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));}
+const go=d=>{cur=(cur+d+H.length)%H.length;render()};
+document.getElementById('next').onclick=()=>go(1);document.getElementById('prev').onclick=()=>go(-1);
+dots.onclick=e=>{if(e.target.dataset.i){cur=+e.target.dataset.i;render()}};
+slides.forEach(s=>s.onclick=()=>{const i=+s.dataset.i;i===cur?open(i):(cur=i,render())});
+let auto=setInterval(()=>go(1),5000);stage.onmouseenter=()=>clearInterval(auto);stage.onmouseleave=()=>auto=setInterval(()=>go(1),5000);
+render();
+
+// rows
+const fill=(id,list,ranked)=>document.getElementById(id).innerHTML=list.map((i,n)=>card(D[i],i,ranked&&n+1)).join('');
+const all=D.map((_,i)=>i);
+fill('t1',[0,1,2,3,4,5,6,7],true);fill('t2',[3,6,9,10,11,8,2]);fill('t3',[11,10,9,8,7,5,4,1]);
+document.querySelectorAll('.scroll-btn').forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.t);t.scrollLeft+=t.clientWidth*0.8;if(t.scrollLeft+t.clientWidth>=t.scrollWidth-5)t.scrollLeft=0});
+document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(+c.dataset.i)});
+
+// search
+document.getElementById('q').oninput=e=>{const v=e.target.value.toLowerCase();
+ const m=all.filter(i=>(D[i].t+D[i].g).toLowerCase().includes(v));fill('t1',v?m:[0,1,2,3,4,5,6,7],!v);
+ if(v)document.getElementById('trending').scrollIntoView()};
+
+// modal
+const modal=document.getElementById('modal');
+function open(i){const o=D[i];document.getElementById('mposter').outerHTML=`<div class="poster" id="mposter" style="${art(o,i)}">${figs(i)}<div class="ttl">${o.t}</div></div>`;
+ mtitle.textContent=o.t;mtags.textContent=o.g;mdesc.textContent=o.d;
+ meps.innerHTML=Array.from({length:40},(_,k)=>`<span class="${k>9?'lock':''}">${k+1}</span>`).join('');modal.classList.add('open')}
+document.getElementById('close').onclick=()=>modal.classList.remove('open');
+modal.onclick=e=>{if(e.target===modal)modal.classList.remove('open')};
+
+// qr + scroll
+document.getElementById('qr').innerHTML=Array.from({length:441},(_,k)=>{const r=k/21|0,c=k%21;const f=(r<7&&c<7)||(r<7&&c>13)||(r>13&&c<7);
+ const on=f?((r%14==0||r%14==6||c%14==0||c%14==6)||((r%14>1&&r%14<5)&&(c%14>1&&c%14<5))):Math.sin(k*k*.37)>0;return `<i style="background:${on?'#000':'#fff'}"></i>`}).join('');
+const nav=document.getElementById('nav'),topBtn=document.getElementById("top");
+addEventListener('scroll',()=>{nav.classList.toggle('solid',scrollY>40);topBtn.classList.toggle('show',scrollY>400)});
+topBtn.onclick=()=>scrollTo({top:0});
+</script>
+</body>
+</html>
